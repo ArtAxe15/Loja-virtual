@@ -11,10 +11,17 @@ class FormaPagamento {
         $this->id_pagamento=$pdo->lastInsertId();
     }
     public function atualizar() {
-        $pdo=Conexao::conectar();
-        $stmt=$pdo->prepare("UPDATE forma_pagamento SET "+implode(', ',array_map(fn($c)=>"$c=:$c",['descricao']))+" WHERE id_pagamento=:id_pagamento");
-        $stmt->bindValue(':descricao', $this->descricao);
-        $stmt->bindValue(':id_pagamento', $this->id_pagamento);
+        $pdo = Conexao::conectar();
+
+        $stmt = $pdo->prepare(
+            "UPDATE forma_pagamento
+            SET descricao = :descricao
+            WHERE id_pagamento = :id_pagamento"
+        );
+
+        $stmt->bindValue(":descricao", $this->descricao);
+        $stmt->bindValue(":id_pagamento", $this->id_pagamento);
+
         $stmt->execute();
     }
     public function excluir() {

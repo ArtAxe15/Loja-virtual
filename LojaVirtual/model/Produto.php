@@ -19,14 +19,25 @@ class Produto {
         $this->id_produto=$pdo->lastInsertId();
     }
     public function atualizar() {
-        $pdo=Conexao::conectar();
-        $stmt=$pdo->prepare("UPDATE produto SET "+implode(', ',array_map(fn($c)=>"$c=:$c",['nome', 'descricao', 'preco', 'estoque', 'id_categoria']))+" WHERE id_produto=:id_produto");
-        $stmt->bindValue(':nome', $this->nome);
-        $stmt->bindValue(':descricao', $this->descricao);
-        $stmt->bindValue(':preco', $this->preco);
-        $stmt->bindValue(':estoque', $this->estoque);
-        $stmt->bindValue(':id_categoria', $this->id_categoria);
-        $stmt->bindValue(':id_produto', $this->id_produto);
+        $pdo = Conexao::conectar();
+
+        $stmt = $pdo->prepare(
+            "UPDATE produto 
+            SET nome = :nome,
+                descricao = :descricao,
+                preco = :preco,
+                estoque = :estoque,
+                id_categoria = :id_categoria
+            WHERE id_produto = :id_produto"
+        );
+
+        $stmt->bindValue(":nome", $this->nome);
+        $stmt->bindValue(":descricao", $this->descricao);
+        $stmt->bindValue(":preco", $this->preco);
+        $stmt->bindValue(":estoque", $this->estoque);
+        $stmt->bindValue(":id_categoria", $this->id_categoria);
+        $stmt->bindValue(":id_produto", $this->id_produto);
+
         $stmt->execute();
     }
     public function excluir() {

@@ -16,16 +16,26 @@ class Pedido {
         $stmt->execute();
         $this->id_pedido=$pdo->lastInsertId();
     }
-    public function atualizar() {
-        $pdo=Conexao::conectar();
-        $stmt=$pdo->prepare("UPDATE pedido SET "+implode(', ',array_map(fn($c)=>"$c=:$c",['data_pedido', 'valor_total', 'id_usuario', 'id_pagamento']))+" WHERE id_pedido=:id_pedido");
-        $stmt->bindValue(':data_pedido', $this->data_pedido);
-        $stmt->bindValue(':valor_total', $this->valor_total);
-        $stmt->bindValue(':id_usuario', $this->id_usuario);
-        $stmt->bindValue(':id_pagamento', $this->id_pagamento);
-        $stmt->bindValue(':id_pedido', $this->id_pedido);
-        $stmt->execute();
-    }
+public function atualizar() {
+    $pdo = Conexao::conectar();
+
+    $stmt = $pdo->prepare(
+        "UPDATE pedido
+         SET data_pedido = :data_pedido,
+             valor_total = :valor_total,
+             id_usuario = :id_usuario,
+             id_pagamento = :id_pagamento
+         WHERE id_pedido = :id_pedido"
+    );
+
+    $stmt->bindValue(":data_pedido", $this->data_pedido);
+    $stmt->bindValue(":valor_total", $this->valor_total);
+    $stmt->bindValue(":id_usuario", $this->id_usuario);
+    $stmt->bindValue(":id_pagamento", $this->id_pagamento);
+    $stmt->bindValue(":id_pedido", $this->id_pedido);
+
+    $stmt->execute();
+}
     public function excluir() {
         $pdo=Conexao::conectar();
         $stmt=$pdo->prepare("DELETE FROM pedido WHERE id_pedido=:id");

@@ -11,10 +11,17 @@ class Categoria {
         $this->id_categoria=$pdo->lastInsertId();
     }
     public function atualizar() {
-        $pdo=Conexao::conectar();
-        $stmt=$pdo->prepare("UPDATE categoria SET "+implode(', ',array_map(fn($c)=>"$c=:$c",['nome']))+" WHERE id_categoria=:id_categoria");
-        $stmt->bindValue(':nome', $this->nome);
-        $stmt->bindValue(':id_categoria', $this->id_categoria);
+        $pdo = Conexao::conectar();
+
+        $stmt = $pdo->prepare(
+            "UPDATE categoria
+            SET nome = :nome
+            WHERE id_categoria = :id_categoria"
+        );
+
+        $stmt->bindValue(":nome", $this->nome);
+        $stmt->bindValue(":id_categoria", $this->id_categoria);
+
         $stmt->execute();
     }
     public function excluir() {

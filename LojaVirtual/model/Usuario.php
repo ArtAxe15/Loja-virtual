@@ -15,12 +15,21 @@ class Usuario {
         $this->id_usuario=$pdo->lastInsertId();
     }
     public function atualizar() {
-        $pdo=Conexao::conectar();
-        $stmt=$pdo->prepare("UPDATE usuario SET "+implode(', ',array_map(fn($c)=>"$c=:$c",['nome', 'email', 'senha']))+" WHERE id_usuario=:id_usuario");
-        $stmt->bindValue(':nome', $this->nome);
-        $stmt->bindValue(':email', $this->email);
-        $stmt->bindValue(':senha', $this->senha);
-        $stmt->bindValue(':id_usuario', $this->id_usuario);
+        $pdo = Conexao::conectar();
+
+        $stmt = $pdo->prepare(
+            "UPDATE usuario
+            SET nome = :nome,
+                email = :email,
+                senha = :senha
+            WHERE id_usuario = :id_usuario"
+        );
+
+        $stmt->bindValue(":nome", $this->nome);
+        $stmt->bindValue(":email", $this->email);
+        $stmt->bindValue(":senha", $this->senha);
+        $stmt->bindValue(":id_usuario", $this->id_usuario);
+
         $stmt->execute();
     }
     public function excluir() {
